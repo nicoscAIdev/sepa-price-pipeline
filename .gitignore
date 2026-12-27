@@ -4,3 +4,9 @@ __pycache__/
 *.db
 *.sqlite
 *.sqlite3
+
+# Datos: no se versionan
+data/
+*.zip
+*.csv
+*.parquet
