@@ -20,6 +20,19 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+En PowerShell (Windows):
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+Si `py` no existe, usar `python`. Si `Activate.ps1` está bloqueado por la
+política de ejecución, habilitar scripts para el usuario actual
+(`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`) o usar directamente
+`.\.venv\Scripts\python.exe` en lugar de activar el entorno.
+
 ## Uso
 
 El script espera `comercio.csv`, `sucursales.csv` y `productos.csv` en
@@ -29,6 +42,14 @@ en el script.
 ```bash
 python src/explorar_duckdb.py
 ```
+
+En PowerShell:
+
+```powershell
+python src\explorar_duckdb.py
+```
+
+Sin activar el entorno: `.\.venv\Scripts\python.exe src\explorar_duckdb.py`.
 
 Escribe `data/parquet/<tabla>.parquet` e imprime filas y tamaño CSV vs Parquet.
 Todas las columnas quedan como texto. La fecha del pie de cada archivo se guarda en
